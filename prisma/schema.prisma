@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  userId          String   @id
+  username        String
+  money           Int      @default(0)
+  totalScore      Int      @default(0)
+  currentWeaponId String   @default("starter_pistol")
+  inventory       Json     @default("[\"starter_pistol\", \"default_soldier\"]")
+  equippedSkins   Json     @default("{\"avatar\": \"default_soldier\"}")
+  levelsUnlocked  Int      @default(1)
+  lastMissionReset String?
+  missions        Json
+  createdAt       DateTime @default(now())
+
+  @@map("users")
+}
+
+model Leaderboard {
+  id        Int      @id @default(autoincrement())
+  userId    String   @unique
+  username  String
+  score     Int
+  timestamp DateTime @default(now())
+
+  @@map("leaderboard")
+}
+
+model GameRecord {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  username    String
+  level       Int
+  score       Int
+  moneyEarned Int
+  timestamp   DateTime @default(now())
+
+  @@map("game_records")
+}

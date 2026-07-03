@@ -1,0 +1,6 @@
+{
+  "name": "Strike Frontier",
+  "description": "An action-packed shooting game with character customization, a global leaderboard, and a weapon marketplace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
